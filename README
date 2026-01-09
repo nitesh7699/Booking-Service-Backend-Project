@@ -1,0 +1,60 @@
+## Create Venue
+curl -X POST http://localhost:8080/venues \
+-H "Content-Type: application/json" \
+-d '{
+  "name": "Stadium A",
+  "location": "Bangalore",
+  "sportId": 1
+}'
+
+## List All Venues
+curl -X GET http://localhost:8080/venues
+
+## Add Slot to Venue
+curl -X POST http://localhost:8080/venues/1/slots \
+-H "Content-Type: application/json" \
+-d '{
+  "startTime": "2026-01-10T06:00:00",
+  "endTime": "2026-01-10T07:00:00"
+}'
+
+## Get Available Venues
+curl -X GET "http://localhost:8080/venues/available?sportId=1&startTime=2026-01-10T06:00:00&endTime=2026-01-10T07:00:00"
+
+## Create Booking
+curl -X POST http://localhost:8080/bookings \
+-H "Content-Type: application/json" \
+-d '{
+  "slotId": 5,
+  "userName": "Nitesh"
+}'
+
+## Cancel Booking
+curl -X PUT http://localhost:8080/bookings/3/cancel
+
+## View Booking
+curl -X GET http://localhost:8080/bookings/3
+
+## Sports List API (External)
+curl -X GET https://stapubox.com/sportslist/
+
+
+## ASSUMPTIONS
+-- No UI, mobile app, or frontend
+-- APIs tested via curl / Postman only
+-- No microservices split
+-- Source: https://stapubox.com/sportslist/
+-- Only sportId (or sportCode) is stored in DB
+-- No caching implemented (can be added later)
+-- One-to-one relationship between venue and sport
+-- Deletes all associated slots (cascade)
+-- Slots should have a fixed start and end time
+-- End time must be greater than start time (for slot booking)
+-- Single DB instance
+-- Unique constraint violation handling
+-- Double booking prevention enforced using DB unique constraint on slot_id
+-- Input validation: Done via @Valid
+-- No authentication / authorization
+
+
+
